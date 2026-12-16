@@ -21,6 +21,12 @@ Rules for anyone, human or agent, working in a repository of the author (courses
 - **Every rule that can be checked has a linter**, run by the build or the CI.
 - **Shared pieces are submodules pinned on a tag** (template, style, publication, these rules). A shared piece knows nothing of the repositories that use it: they pass it their paths and options. To change it: a pull request on its repository, a tag, then the pointer moved in the repository that uses it, in a commit of its own. Never edit a submodule in place.
 
+## Licenses
+
+- **Code, tools and data: [MIT](https://opensource.org/license/mit)**, in a `LICENSE` file at the root, holder Olivier Cots. This covers every shared piece (`ocots-*`, `agents`, these rules), and the code and data of a course or an article.
+- **Content: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**: the texts, PDF, slides and sites of the courses and articles (the standard of HAL and Zenodo). A repository holding both says which parts are under which license.
+- A third-party file keeps its own license; the `LICENSE` file names it.
+
 ## Versions of a shared piece
 
 - [SemVer](https://semver.org/): major when a user must change (a name, an option, a path removed or renamed), minor for an addition or a change of rendering on purpose, patch otherwise.

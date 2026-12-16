@@ -31,3 +31,7 @@ For Claude Code, a `CLAUDE.md` imports both:
 ## Versions
 
 As every shared piece (see `RULES.md`): a major version when a rule is removed or changes meaning, a minor one when a rule is added, a patch for wording. The changes are in [`CHANGELOG.md`](CHANGELOG.md).
+
+## License
+
+[MIT](LICENSE).
