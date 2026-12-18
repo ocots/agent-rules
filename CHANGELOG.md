@@ -6,6 +6,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+---
+
+## v0.2.0 — 2026-12-18
+
 ### Changed
 
 - **Rule on versions of a shared piece**: a version is released by merging the pull request that turns "Unreleased" into `## vX.Y.Z — date`; a workflow tags it. No tag pushed by hand.
