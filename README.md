@@ -1,6 +1,6 @@
 # agent-rules
 
-The rules shared by the author's repositories (courses, articles, tools), for humans and agents: language, workflow (worktrees, commits, draft pull requests), principles (single source, linters, shared pieces as pinned submodules) and the versions of shared pieces. They are in [`RULES.md`](RULES.md).
+The rules shared by the author's repositories (courses, articles, tools), for humans and agents: language, workflow (worktrees, commits, draft pull requests), principles (single source, linters, shared pieces as pinned submodules), tests and the versions of shared pieces. They are in [`RULES.md`](RULES.md).
 
 ## In a repository
 
