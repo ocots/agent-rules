@@ -30,4 +30,4 @@ Rules for anyone, human or agent, working in a repository of the author (courses
 ## Versions of a shared piece
 
 - [SemVer](https://semver.org/): major when a user must change (a name, an option, a path removed or renamed), minor for an addition or a change of rendering on purpose, patch otherwise.
-- A `CHANGELOG.md` with a section per version, the most recent first; the section "Unreleased" collects the changes and becomes `## vX.Y.Z — date` at the tag. A pushed tag creates the GitHub release with that section as notes.
+- A `CHANGELOG.md` with a section per version, the most recent first; the section "Unreleased" collects the changes and becomes `## vX.Y.Z — date` in a pull request of its own. Merging it releases the version: a workflow tags the merge commit and creates the GitHub release with that section as notes. Nobody tags by hand.
