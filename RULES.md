@@ -21,6 +21,18 @@ Rules for anyone, human or agent, working in a repository of the author (courses
 - **Every rule that can be checked has a linter**, run by the build or the CI.
 - **Shared pieces are submodules pinned on a tag** (template, style, publication, these rules). A shared piece knows nothing of the repositories that use it: they pass it their paths and options. To change it: a pull request on its repository, a tag, then the pointer moved in the repository that uses it, in a commit of its own. Never edit a submodule in place.
 
+## Tests
+
+- **Every script and tool has automated tests, run by the CI on every pull request.** This holds for the shared pieces first (linters, build, publication, release and agent scripts), and for the scripts of a course or an article.
+- **A change of behaviour comes with its tests, in the same pull request.** A new feature or option comes with tests of it. A fixed bug comes with a regression test, which fails before the fix and passes after. A change that removes or weakens a test says why in its description.
+- **Test behaviour from the outside, at two levels.** Unit tests call the functions that parse, compute or decide, on small inputs written in the test: they are fast and most numerous. Command tests run the script as a user does (arguments, exit code, output, files written) in a temporary directory: for each command, at least its normal case and one refusal (bad input, missing file, wrong option).
+- **Fixed expected outputs guard against regressions.** For a script that produces files or reports, a small input and its expected output are committed (a fixture and its golden file), and the test compares them. A change of output on purpose updates the expected output in the same pull request, so the reviewer sees it.
+- **A checker is tested on what it must reject.** A linter or a check that never fails looks the same as one that works: each rule has at least one input it must flag (a negative witness), next to one it must accept.
+- **Formats shared between pieces have contract tests.** When a piece produces what another reads (a JSON file, a schema, a CHANGELOG section, a command line), a test checks that format on the producer's side, and one on the reader's side reads a committed example of it.
+- **Fakes rather than mocks, and only at the edge.** What is outside the repository (network, GitHub and `gh`, a browser, LaTeX, the clock) is replaced by a small fake: a fake `gh` put first on the `PATH`, a local bare git repository as the remote, a fixed date. Local tools that are fast and deterministic (git, the file system in a temporary directory) are used for real. The code under test is never mocked: a test that mocks it checks the mock.
+- **Tests are hermetic and fast.** They write only in temporary directories, use no network and nothing of the author's machine (no `~/...` path, no token), and give the same result on every run. Heavy tests (a LaTeX compilation, a browser) are marked as such and run in a job of their own.
+- **Coverage is a guide, not a goal.** It is measured to find untested code, and new code is covered; a percentage is not a target to reach by tests that check nothing.
+
 ## Licenses
 
 - **Code, tools and data: [MIT](https://opensource.org/license/mit)**, in a `LICENSE` file at the root, holder Olivier Cots. This covers every shared piece (the repositories with the topic `ocots-infra`, these rules included), and the code and data of a course or an article.
