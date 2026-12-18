@@ -20,6 +20,7 @@ Rules for anyone, human or agent, working in a repository of the author (courses
 - **A single source of truth**: everything is written once, and everything that can be computed is computed.
 - **Every rule that can be checked has a linter**, run by the build or the CI.
 - **Shared pieces are submodules pinned on a tag** (template, style, publication, these rules). A shared piece knows nothing of the repositories that use it: they pass it their paths and options. To change it: a pull request on its repository, a tag, then the pointer moved in the repository that uses it, in a commit of its own. Never edit a submodule in place.
+- **The shared pieces carry the GitHub topic `oc-infra`**, in every organization of the author: `gh search repos topic:oc-infra` lists them (or search `topic:oc-infra` on GitHub). A new shared piece gets the topic when it is created.
 
 ## Tests
 
@@ -35,7 +36,7 @@ Rules for anyone, human or agent, working in a repository of the author (courses
 
 ## Licenses
 
-- **Code, tools and data: [MIT](https://opensource.org/license/mit)**, in a `LICENSE` file at the root, holder Olivier Cots. This covers every shared piece (the repositories with the topic `ocots-infra`, these rules included), and the code and data of a course or an article.
+- **Code, tools and data: [MIT](https://opensource.org/license/mit)**, in a `LICENSE` file at the root, holder Olivier Cots. This covers every shared piece (the repositories with the topic `oc-infra`, these rules included), and the code and data of a course or an article.
 - **Content: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**: the texts, PDF, slides and sites of the courses and articles (the standard of HAL and Zenodo). A repository holding both says which parts are under which license.
 - A third-party file keeps its own license; the `LICENSE` file names it.
 

@@ -6,6 +6,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Changed
+
+- **Topic of the shared pieces**: `oc-infra` (it was `ocots-infra`): "oc" stands for both Olivier Cots and optimal control, which suits the control-toolbox repositories too. The 16 repositories carrying it were updated; the rule on licenses names it.
+
+### Added
+
+- **Rule on shared pieces** (`RULES.md`, Principles): they carry the topic `oc-infra`, and `gh search repos topic:oc-infra` lists them.
+
 ---
 
 ## v0.2.0 — 2026-12-18
