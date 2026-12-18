@@ -23,7 +23,7 @@ Rules for anyone, human or agent, working in a repository of the author (courses
 
 ## Licenses
 
-- **Code, tools and data: [MIT](https://opensource.org/license/mit)**, in a `LICENSE` file at the root, holder Olivier Cots. This covers every shared piece (`ocots-*`, `agents`, these rules), and the code and data of a course or an article.
+- **Code, tools and data: [MIT](https://opensource.org/license/mit)**, in a `LICENSE` file at the root, holder Olivier Cots. This covers every shared piece (the repositories with the topic `ocots-infra`, these rules included), and the code and data of a course or an article.
 - **Content: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)**: the texts, PDF, slides and sites of the courses and articles (the standard of HAL and Zenodo). A repository holding both says which parts are under which license.
 - A third-party file keeps its own license; the `LICENSE` file names it.
 

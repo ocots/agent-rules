@@ -6,6 +6,11 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Changed
+
+- **Name**: the repository is now `ocots/agent-rules` (it was `ocots/ocots-agents-rules`; the old URL redirects). The README gives the new URL, and the `AGENTS.md` it proposes says "(submodule agent-rules)" (#2).
+- **Rule on licenses**: the shared pieces are named by their GitHub topic `ocots-infra`, not by a prefix `ocots-*` that the new names no longer carry.
+
 ### Added
 
 - **License**: MIT ([`LICENSE`](LICENSE)).
