@@ -1,12 +1,15 @@
 # Changelog
 
-One section per version, the most recent first. The section "Unreleased" collects the changes of the pull requests; it becomes a version when the tag is pushed.
+One section per version, the most recent first. The section "Unreleased" collects the changes of the pull requests; it becomes `## vX.Y.Z — YYYY-MM-DD` in the pull request that releases the version, and merging that pull request tags it.
 
 ---
 
 ## Unreleased
 
 ### Changed
+
+- **Rule on versions of a shared piece**: a version is released by merging the pull request that turns "Unreleased" into `## vX.Y.Z — date`; a workflow tags it. No tag pushed by hand.
+- **Release workflow**: tags on merge, as the rule now says (it created the release from a pushed tag).
 
 - **Name**: the repository is now `ocots/agent-rules` (it was `ocots/ocots-agents-rules`; the old URL redirects). The README gives the new URL, and the `AGENTS.md` it proposes says "(submodule agent-rules)" (#2).
 - **Rule on licenses**: the shared pieces are named by their GitHub topic `ocots-infra`, not by a prefix `ocots-*` that the new names no longer carry.
