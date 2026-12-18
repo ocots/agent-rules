@@ -16,6 +16,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Added
 
+- **Action `actions/release`**: the release mechanism of the shared pieces, single source of the copies that each repository kept (`notes-de-version` in four versions, an inline `awk` here). It tags the commit of main that adds the version section and releases it, or releases a pushed tag; its script is tested (`tests/`), and this repository's release workflow calls it. The rule on versions says to call it.
 - **Rule on tests** (`RULES.md`): every script and tool has tests run by the CI; a change of behaviour comes with its tests (a fixed bug with a regression test); unit and command tests, expected outputs, negative witnesses for checkers, contract tests between pieces, fakes at the edge rather than mocks, hermetic tests, coverage as a guide.
 - **License**: MIT ([`LICENSE`](LICENSE)).
 - **Rule on licenses** (`RULES.md`): MIT for code, tools and data; CC BY 4.0 for the content of courses and articles.

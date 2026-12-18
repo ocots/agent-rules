@@ -28,6 +28,29 @@ For Claude Code, a `CLAUDE.md` imports both:
 @AGENTS.md
 ```
 
+## Release action
+
+The release mechanism of every shared piece, as a composite action. A repository's `.github/workflows/release.yml` holds only its trigger and this call:
+
+```yaml
+on:
+  push:
+    branches: [main]
+    paths: [CHANGELOG.md]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: ocots/agent-rules/actions/release@vX.Y.Z
+```
+
+Its inputs (a pushed `tag`, a `verify` command, `dry-run`) are described in [`action.yml`](actions/release/action.yml). Tests: `python3 -m unittest discover -s tests`.
+
 ## Versions
 
 As every shared piece (see `RULES.md`): a major version when a rule is removed or changes meaning, a minor one when a rule is added, a patch for wording. The changes are in [`CHANGELOG.md`](CHANGELOG.md).
