@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- **Rule on machine setup** (`RULES.md`): use the toolchains already installed at their standard place (`~/.elan`, `~/.juliaup`), which share one installation between every project; ask the author before installing one; warn before large downloads (the precompiled cache of Mathlib: several gigabytes) and use the sharing mechanism of the build rather than a copy per checkout or worktree.
+
+---
+
 ## v0.3.0 — 2026-12-21
 
 ### Changed
