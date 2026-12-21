@@ -12,6 +12,8 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Added
 
+- **Plan template** (`plan-template.md`) and the rule that points to it (`RULES.md`, Workflow): the tracking file of a work (what and why, current state, plan, questions for the author with a recommendation each, out of scope, checks, journal, summary), and when the plan waits for the author before any change.
+- **Rule on bugs** (`RULES.md`, Tests): a bug is reproduced by a test, written and seen failing before the fix; the pull request says that the test failed on `main`. The plan template asks for that proof in its checks, and for small steps (a test, its failure, the least code) when adding a function.
 - **Rule on shared pieces** (`RULES.md`, Principles): they carry the topic `oc-infra`, and `gh search repos topic:oc-infra` lists them.
 
 ---
