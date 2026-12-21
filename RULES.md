@@ -16,6 +16,12 @@ Rules for anyone, human or agent, working in a repository of the author (courses
 - **The author merges.** An agent never merges, never pushes to `main`, never rewrites published history.
 - **Before an action that is hard to undo or seen outside** (creating, moving or deleting a repository, publishing, tagging a release of a shared piece, writing to another repository), the agent asks the author, unless the author already asked for that action.
 
+## Machine setup
+
+- **Use the toolchains the machine already has.** Before installing anything, the agent checks the standard place of the version manager (`~/.elan` for Lean, `~/.juliaup` for Julia): one installation is shared by every project, and the manager downloads itself the version a project pins (`lean-toolchain`, a juliaup channel) — the pinned versions of every project cost one download each, once. A repository never installs its own copy of a toolchain.
+- **Ask the author before installing a toolchain.** Even user-level, without administrator rights, the installation changes the machine beyond the repository: it falls under the rule on actions that are hard to undo or seen outside.
+- **Warn before large downloads, and share them.** The first build of a project pinned on a large library (Mathlib: several gigabytes of precompiled cache) downloads gigabytes once; the agent says so before starting. When the build shares the compiled dependencies between checkouts and worktrees (a store, a cache), the agent uses it as it is: a copy per checkout would multiply the volume.
+
 ## Principles
 
 - **A single source of truth**: everything is written once, and everything that can be computed is computed.
