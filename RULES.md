@@ -12,6 +12,7 @@ Rules for anyone, human or agent, working in a repository of the author (courses
 - **One worktree and one branch per topic**, from `main` (`feat/...`, `fix/...`, `docs/...`, `refactor/...`). Never commit on `main`.
 - **Regular, atomic commits**, in [Conventional Commits](https://www.conventionalcommits.org/) (`feat(render): ...`, `docs: ...`). A commit written with an agent ends with its co-author trailer.
 - **One pull request per branch**, opened as a **draft** as soon as the branch is pushed, and marked **ready for review** when the work is finished. The description says why, what changes for the reader, and what remains. Each paragraph is a single line (GitHub turns every line break into a break).
+- **A plan before the work**, in the tracking file described by [`plan-template.md`](plan-template.md): what changes, the current state read in the code, the questions to the author with a recommendation each, the tests planned. When the issue asks for it, needs a decision of the author, changes what a reader sees or touches a shared piece, the plan waits for the author's answer before any change.
 - **The author merges.** An agent never merges, never pushes to `main`, never rewrites published history.
 - **Before an action that is hard to undo or seen outside** (creating, moving or deleting a repository, publishing, tagging a release of a shared piece, writing to another repository), the agent asks the author, unless the author already asked for that action.
 
