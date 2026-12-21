@@ -50,8 +50,10 @@ serve other repositories goes into a shared piece (see Principles).>
 
 ## Checks
 
-<The tests written for this change (regression test for a bug), the build or command run,
-what can only be checked by hand.>
+<The tests written for this change, and for each, before the code: what it checks and, for a
+bug, how it must fail on `main` (the message). After: its result on the state before the change
+("fails on `main`: yes, 6 of 8") and on the new one. The build or command run; what can only be
+checked by hand.>
 
 ## Journal
 
@@ -68,4 +70,6 @@ what can only be checked by hand.>
 - **Recommendations, not lists of options**: every question to the author comes with the option the plan recommends and why. The author decides; the plan does not leave the work of comparing to them.
 - **Facts read, not guessed**: the current state cites the files read. What was not checked (a rendering in a browser, a phone) is written as such.
 - **Tests come with the plan**: the plan says which tests the change brings (see Tests), before the code.
+- **A bug starts with its test**: reproduce it, run the test, see it fail for the right reason, only then fix. The summary gives the proof (fails on `main`, passes on the branch); a test that never failed is not counted.
+- **A new function, in small steps**: one behaviour at a time: a test, its failure, the least code that makes it pass, then the next behaviour. Start with the normal case, then what must be refused (bad input, missing file). A step that needs a decision of the author goes to the questions, not into the code.
 - **A decision that comes up during the work** and was not in the plan stops the work: it goes to the author as a question, then into the plan.
