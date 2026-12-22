@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- **Open documents** (`open-documents.md`): a course or a research work is a versioned project, open and reproducible. Openness (`OPN`), formal proofs (`FRM`), reproduction (`RPR`), contributions (`CTB`). The conventions of the courses and of the research works cite it (#13).
+
+---
+
 ## v0.4.0 — 2026-12-21
 
 ### Added
