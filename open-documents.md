@@ -21,6 +21,7 @@ Every rule has a stable identifier (`OPN2`, `RPR1`): cite it rather than copy it
   A work uses those that suit it. None is required for every statement.
 - **OPN3. Say what was checked, and only that.** A work never lets the reader believe in a check that was not made. What is not checked, or not systematically, is said plainly: a reader then knows where to look.
 - **OPN4. What a claim rests on is public**, in the public repository of the work and at the same version: code, data, formal proofs. What cannot be public (data under a license, a file that is too large) is named, with the reason.
+- **OPN5. Exception: the sources of the text are not published.** The text itself is public, whole, in the PDF and on the site; the files it is written in, the views and the build stay in the private `.dev` repository. What is reproducible is what the work claims (proofs, computations, figures, data), not the making of the PDF or of the site.
 
 ## Formal proofs (`FRM`)
 
@@ -53,7 +54,7 @@ Every rule has a stable identifier (`OPN2`, `RPR1`): cite it rather than copy it
 - **RPR3. Pinned environments.** The versions of the languages and of the packages are fixed in files (`lean-toolchain`, `lake-manifest.json`, `Manifest.toml`, `uv.lock`…). A random computation fixes its seed.
 - **RPR4. Expected results come with the version.** Numbers are compared with a stated tolerance; figures are compared by their data, not by their image.
 - **RPR5. Tested as a reader would do it.** Before a release, `./reproduce` runs from a fresh clone of what will be public, in the CI. For a part that is too long for the CI, the page gives the date and the machine of its last full run.
-- **RPR6. Limits are written.** What a reader cannot reproduce is on the page: the text, when its sources are not public, a computation that needs a special machine.
+- **RPR6. Limits are written.** What a reader cannot reproduce is on the page: the PDF and the site themselves (OPN5), a computation that needs a special machine.
 
 ## Contributions (`CTB`)
 
