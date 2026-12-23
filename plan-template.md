@@ -15,7 +15,7 @@ Otherwise (a clear bug, a local fix), the plan is a few lines and the work start
 
 ## Where it lives
 
-- In the **tracking file** of the work: `.agents/runs/<slug>.md` in a repository that has an `.agents/` folder, or else the description of the pull request. It is the plan, then the journal, then the summary.
+- In the **tracking file** of the work: `.agents/runs/<slug>.md` in a repository that has an `.agents/` folder, or else the description of the pull request. It is the plan, then the journal, then the summary. One work has one tracking file. A review pass of the text of a course is the exception: its file is the one that the conventions of the courses name.
 - When the plan waits for the author, it is also posted as a **comment on the issue**, where the author answers.
 
 ## Template
@@ -69,7 +69,6 @@ checked by hand.>
 - **Shared pieces applied**: their version and commit, for instance `git -C rules describe --tags --always`, so that a rule cited in the plan can still be read in a few months.
 - **Recommendations, not lists of options**: every question to the author comes with the option the plan recommends and why. The author decides; the plan does not leave the work of comparing to them.
 - **Facts read, not guessed**: the current state cites the files read. What was not checked (a rendering in a browser, a phone) is written as such.
-- **Tests come with the plan**: the plan says which tests the change brings (see Tests), before the code.
-- **A bug starts with its test**: reproduce it, run the test, see it fail for the right reason, only then fix. The summary gives the proof (fails on `main`, passes on the branch); a test that never failed is not counted.
+- **Tests come with the plan**: it says which tests the change brings, before the code. For a bug, the summary gives the proof that the test failed on `main` (`RULES.md`, Tests).
 - **A new function, in small steps**: one behaviour at a time: a test, its failure, the least code that makes it pass, then the next behaviour. Start with the normal case, then what must be refused (bad input, missing file). A step that needs a decision of the author goes to the questions, not into the code.
 - **A decision that comes up during the work** and was not in the plan stops the work: it goes to the author as a question, then into the plan.

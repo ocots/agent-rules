@@ -8,6 +8,8 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Changed
 
+- **`RULES.md` is shorter**: how to create, name, change and release a shared piece moves to `shared-pieces.md`, read only for these actions (section "Versions of a shared piece" included). "Tests" and "Machine setup" say the same in fewer words. No rule is removed.
+- `plan-template.md`: one work has one tracking file; the review pass of a course's text keeps the one its conventions name.
 - **The author merges** (`RULES.md`, Workflow): an agent may merge a pull request that the author explicitly asks it to merge, one at a time. The rule said "never", which the practice and the next rule contradicted.
 
 ### Added

@@ -1,6 +1,6 @@
 # agent-rules
 
-The rules shared by the author's repositories (courses, articles, tools), for humans and agents: language, workflow (worktrees, commits, draft pull requests), principles (single source, linters, shared pieces as pinned submodules), tests and the versions of shared pieces. They are in [`RULES.md`](RULES.md); how to take up an issue (plan, journal, summary) is in [`plan-template.md`](plan-template.md); what an open and reproducible course or research work offers its readers is in [`open-documents.md`](open-documents.md).
+The rules shared by the author's repositories (courses, articles, tools), for humans and agents: language, workflow (worktrees, commits, draft pull requests), principles (single source, linters, shared pieces as pinned submodules), tests and licenses. They are in [`RULES.md`](RULES.md); how to take up an issue (plan, journal, summary) is in [`plan-template.md`](plan-template.md); how to create, change and release a shared piece is in [`shared-pieces.md`](shared-pieces.md); what an open and reproducible course or research work offers its readers is in [`open-documents.md`](open-documents.md).
 
 ## In a repository
 
@@ -53,7 +53,7 @@ Its inputs (a pushed `tag`, a `verify` command, `dry-run`) are described in [`ac
 
 ## Versions
 
-As every shared piece (see `RULES.md`): a major version when a rule is removed or changes meaning, a minor one when a rule is added, a patch for wording. The changes are in [`CHANGELOG.md`](CHANGELOG.md).
+As every shared piece (see [`shared-pieces.md`](shared-pieces.md)): a major version when a rule is removed or changes meaning, a minor one when a rule is added, a patch for wording. The changes are in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## License
 
