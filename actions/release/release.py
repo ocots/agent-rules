@@ -2,7 +2,7 @@
 """Plan a release from CHANGELOG.md, and extract its notes.
 
     release.py plan [--changelog CHANGELOG.md]
-    release.py notes vX.Y.Z [--changelog CHANGELOG.md] [--unreleased-empty]
+    release.py notes vX.Y.Z [--changelog CHANGELOG.md]
 
 `plan`, on main after a merge: the first version section of the CHANGELOG,
 `## vX.Y.Z — YYYY-MM-DD`, is the version to release (shared-pieces.md,
@@ -12,14 +12,10 @@ merge commit of the release pull request). Prints nothing when there is no
 version section or when its tag exists: nothing to release.
 
 `notes`: the body of the section of a version, up to the next `## ` heading or
-a `---` line, without blank lines around. With --unreleased-empty (a release
-from a pushed tag), the "Unreleased" section ("Non publié" in a French
-CHANGELOG) must have no entry: otherwise the tag carries changes that the notes
-do not describe.
+a `---` line, without blank lines around.
 
 Exit 1 with a message on stderr: a malformed version heading, no commit adding
-it, no section or an empty one for the version, or an Unreleased section with
-entries under --unreleased-empty.
+it, no section or an empty one for the version.
 """
 
 import argparse
@@ -27,7 +23,6 @@ import re
 import subprocess
 import sys
 
-UNRELEASED = {"unreleased", "non publié"}
 VERSION = re.compile(r"^## v[0-9]")
 WELL_FORMED = re.compile(r"^## (v[0-9]+\.[0-9]+\.[0-9]+) — [0-9]{4}-[0-9]{2}-[0-9]{2}$")
 
@@ -62,18 +57,7 @@ def section(text, version):
     return None
 
 
-def unreleased(text):
-    """The body of the Unreleased section, or '' when there is none."""
-    for title, body in sections(text):
-        if title.casefold() in UNRELEASED:
-            return body
-    return ""
-
-
-def notes(text, version, unreleased_empty=False):
-    if unreleased_empty and unreleased(text).strip():
-        raise Refused("the Unreleased section of the CHANGELOG has entries: the tag must be "
-                      "on the commit that turns it into the version section")
+def notes(text, version):
     body = section(text, version)
     if body is None:
         raise Refused(f"no section '## {version}' in the CHANGELOG")
@@ -115,7 +99,6 @@ def main(argv):
     n = sub.add_parser("notes")
     n.add_argument("version")
     n.add_argument("--changelog", default="CHANGELOG.md")
-    n.add_argument("--unreleased-empty", action="store_true")
     args = parser.parse_args(argv)
     try:
         with open(args.changelog, encoding="utf-8") as fh:
@@ -127,7 +110,7 @@ def main(argv):
             else:
                 print(f"tag={result[0]}\ntarget={result[1]}")
         else:
-            print(notes(text, args.version, args.unreleased_empty))
+            print(notes(text, args.version))
     except (Refused, OSError) as e:
         print(f"release: {e}", file=sys.stderr)
         return 1

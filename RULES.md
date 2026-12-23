@@ -4,7 +4,7 @@ Rules for anyone, human or agent, working in a repository of the author (courses
 
 ## Language
 
-- **Everything written in a repository is in its language**, stated at the top of its `AGENTS.md` (English when it says nothing): README, documentation, notes, code comments, error messages, commit messages, pull request titles and descriptions, review comments.
+- **Everything written in a repository is in its language**, stated at the top of its `AGENTS.md` ("Language of this repository: English.", « Langue de ce dépôt : français. »): README, documentation, notes, code comments, error messages, commit messages, pull request titles and descriptions, review comments.
 - The author may discuss with an agent in another language; that does not change the language of what is written in the repository.
 
 ## Workflow
@@ -25,7 +25,7 @@ Rules for anyone, human or agent, working in a repository of the author (courses
 ## Principles
 
 - **A single source of truth**: everything is written once, and everything that can be computed is computed.
-- **Every rule that can be checked has a linter**, run by the build or the CI.
+- **Every rule that can be checked has a linter**, run by the build or the CI. The action [`actions/check`](actions/check/action.yml) checks the language of `AGENTS.md`, the pins of the submodules and the messages of the commits.
 - **Shared pieces are submodules pinned on a tag** (template, style, publication, these rules). Never edit a submodule in place: the change is made in its repository and released, then the pointer moves here, in a commit of its own.
 - **The shared pieces carry the GitHub topic `oc-infra`**: `gh search repos topic:oc-infra` lists them. Before creating, renaming, changing or releasing one, read [`shared-pieces.md`](shared-pieces.md).
 

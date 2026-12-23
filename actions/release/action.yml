@@ -4,13 +4,9 @@ description: >
   release, with its section of the CHANGELOG as notes. The single source of the release
   mechanism of the shared pieces (shared-pieces.md, "Versions").
 
-# Two ways to call it, from a workflow that has checked out the repository:
-#
-# - on a push to main (the rule): `tag` empty. When the first version section of the
-#   CHANGELOG has no tag yet, the commit of main that added it is tagged and released.
-#   Check out with `fetch-depth: 0`: the action looks for that commit in the history.
-# - on a pushed tag: `tag: ${{ github.ref_name }}`. The release is created on that tag;
-#   the Unreleased section of the CHANGELOG must then be empty.
+# From a workflow run on a push to main, that has checked out the repository with
+# `fetch-depth: 0`: when the first version section of the CHANGELOG has no tag yet, the
+# commit of main that added it, looked for in the history, is tagged and released.
 #
 #     - uses: actions/checkout@v7
 #       with: { fetch-depth: 0 }
@@ -19,18 +15,14 @@ description: >
 # The job needs `permissions: contents: write`.
 
 inputs:
-  tag:
-    description: The pushed tag to release. Empty (default) to release from the CHANGELOG on main.
-    required: false
-    default: ""
   changelog:
     description: Path of the CHANGELOG.
     required: false
     default: CHANGELOG.md
   verify:
     description: >
-      A shell command run before the release, with TAG and TARGET set (TARGET is empty
-      for a pushed tag): for instance, that the version of the package is the tag.
+      A shell command run before the release, with TAG and TARGET (the
+      commit to tag) set: for instance, that the version of the package is the tag.
       A failure stops the release.
     required: false
     default: ""
@@ -48,7 +40,7 @@ outputs:
     description: The released tag, empty when there was nothing to release.
     value: ${{ steps.plan.outputs.tag }}
   target:
-    description: The commit tagged (empty for a pushed tag).
+    description: The commit tagged.
     value: ${{ steps.plan.outputs.target }}
   notes-file:
     description: The file holding the notes of the release.
@@ -61,31 +53,25 @@ runs:
       id: plan
       shell: bash
       env:
-        TAG_INPUT: ${{ inputs.tag }}
         CHANGELOG: ${{ inputs.changelog }}
         RELEASE: ${{ github.action_path }}/release.py
       run: |
         set -euo pipefail
         notes_file="$RUNNER_TEMP/release-notes.md"
-        if [ -n "$TAG_INPUT" ]; then
-          tag="$TAG_INPUT"; target=""
-          python3 "$RELEASE" notes "$tag" --changelog "$CHANGELOG" --unreleased-empty > "$notes_file"
-        else
-          plan="$(python3 "$RELEASE" plan --changelog "$CHANGELOG")"
-          if [ -z "$plan" ]; then
-            echo "## Release — nothing to do" >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          tag="$(printf '%s\n' "$plan" | sed -n 's/^tag=//p')"
-          target="$(printf '%s\n' "$plan" | sed -n 's/^target=//p')"
-          python3 "$RELEASE" notes "$tag" --changelog "$CHANGELOG" > "$notes_file"
+        plan="$(python3 "$RELEASE" plan --changelog "$CHANGELOG")"
+        if [ -z "$plan" ]; then
+          echo "## Release — nothing to do" >> "$GITHUB_STEP_SUMMARY"
+          exit 0
         fi
+        tag="$(printf '%s\n' "$plan" | sed -n 's/^tag=//p')"
+        target="$(printf '%s\n' "$plan" | sed -n 's/^target=//p')"
+        python3 "$RELEASE" notes "$tag" --changelog "$CHANGELOG" > "$notes_file"
         {
           echo "tag=$tag"
           echo "target=$target"
           echo "notes-file=$notes_file"
         } >> "$GITHUB_OUTPUT"
-        echo "Release $tag${target:+ on $target}:"
+        echo "Release $tag on $target:"
         cat "$notes_file"
 
     - name: Verify
@@ -106,5 +92,5 @@ runs:
         NOTES: ${{ steps.plan.outputs.notes-file }}
       run: |
         set -euo pipefail
-        gh release create "$TAG" ${TARGET:+--target "$TARGET"} --title "$TAG" --notes-file "$NOTES"
-        echo "## Release — $TAG${TARGET:+ tagged on $TARGET}" >> "$GITHUB_STEP_SUMMARY"
+        gh release create "$TAG" --target "$TARGET" --title "$TAG" --notes-file "$NOTES"
+        echo "## Release — $TAG tagged on $TARGET" >> "$GITHUB_STEP_SUMMARY"

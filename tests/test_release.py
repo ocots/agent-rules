@@ -76,22 +76,9 @@ class Notes(unittest.TestCase):
     def test_heading_with_only_the_version(self):
         self.assertEqual(release.notes("## v1.0.0\n\n- x\n", "v1.0.0"), "- x")
 
-    # -- release from a pushed tag: Unreleased must be empty ----------------
-    def test_unreleased_with_entries_refused_for_a_pushed_tag(self):
+    def test_the_entries_not_yet_released_are_left_out(self):
         text = CHANGELOG.replace("## Unreleased\n", "## Unreleased\n\n- not yet released\n")
-        with self.assertRaisesRegex(release.Refused, "Unreleased section"):
-            release.notes(text, "v0.2.0", unreleased_empty=True)
         self.assertEqual(release.notes(text, "v0.2.0"), "### Added\n\n- one\n- two")
-
-    def test_unreleased_in_french(self):
-        text = CHANGELOG.replace("## Unreleased\n", "## Non publié\n\n- à venir\n")
-        with self.assertRaises(release.Refused):
-            release.notes(text, "v0.2.0", unreleased_empty=True)
-
-    def test_empty_unreleased_or_none_accepted(self):
-        self.assertTrue(release.notes(CHANGELOG, "v0.2.0", unreleased_empty=True))
-        text = CHANGELOG.replace("## Unreleased\n", "")
-        self.assertTrue(release.notes(text, "v0.2.0", unreleased_empty=True))
 
 
 class Plan(unittest.TestCase):
