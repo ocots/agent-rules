@@ -4,6 +4,18 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+- **The author merges** (`RULES.md`, Workflow): an agent may merge a pull request that the author explicitly asks it to merge, one at a time. The rule said "never", which the practice and the next rule contradicted.
+
+### Added
+
+- `AGENTS.md` and `CLAUDE.md`: the instructions of this repository itself.
+
+---
+
 ## v0.6.0 — 2026-12-23
 
 ### Added
