@@ -6,14 +6,20 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ## Unreleased
 
+### Removed
+
+- `actions/release`: the input `tag` (release from a pushed tag), which no repository uses. A version is released by merging its pull request.
+
 ### Changed
 
+- **`AGENTS.md` states the language of its repository**, always (`RULES.md`, Language): there is no default any more, since several repositories in French said nothing.
 - **`RULES.md` is shorter**: how to create, name, change and release a shared piece moves to `shared-pieces.md`, read only for these actions (section "Versions of a shared piece" included). "Tests" and "Machine setup" say the same in fewer words. No rule is removed.
 - `plan-template.md`: one work has one tracking file; the review pass of a course's text keeps the one its conventions name.
 - **The author merges** (`RULES.md`, Workflow): an agent may merge a pull request that the author explicitly asks it to merge, one at a time. The rule said "never", which the practice and the next rule contradicted.
 
 ### Added
 
+- **The action `actions/check`**: `AGENTS.md` states the language, every submodule is pinned on a tag, the commits of a pull request follow Conventional Commits. Each repository calls it from its CI when it is ready.
 - `AGENTS.md` and `CLAUDE.md`: the instructions of this repository itself.
 
 ---

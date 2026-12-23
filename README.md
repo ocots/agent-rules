@@ -49,7 +49,18 @@ jobs:
       - uses: ocots/agent-rules/actions/release@vX.Y.Z
 ```
 
-Its inputs (a pushed `tag`, a `verify` command, `dry-run`) are described in [`action.yml`](actions/release/action.yml). Tests: `python3 -m unittest discover -s tests`.
+Its inputs (a `verify` command, `dry-run`) are described in [`action.yml`](actions/release/action.yml). Tests: `python3 -m unittest discover -s tests`.
+
+## Check action
+
+Checks the shared rules that a program can check: `AGENTS.md` states the language of the repository, every submodule is pinned on a tag, the commits of a pull request follow Conventional Commits. In a workflow run on pull requests:
+
+```yaml
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ocots/agent-rules/actions/check@vX.Y.Z
+```
 
 ## Versions
 

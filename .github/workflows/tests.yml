@@ -1,6 +1,6 @@
 name: Tests
 
-# The tests of actions/release, actionlint on the workflows, and the action itself run
+# The tests of the actions, the shared rules checked on this repository, actionlint on the workflows, and the action itself run
 # on this repository without creating anything (dry-run).
 
 on:
@@ -20,6 +20,14 @@ jobs:
         with:
           python-version: "3.12"
       - run: python3 -m unittest discover -s tests -v
+
+  rules:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: ./actions/check
 
   workflows:
     runs-on: ubuntu-latest
