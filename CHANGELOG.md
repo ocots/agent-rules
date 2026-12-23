@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- **Rules on the home and the name of a shared piece** (`RULES.md`, Principles): the smallest account that covers all its users; a name that says what it is, without the prefix of the account; what to change, and in which order, when a repository is renamed (#2).
+
+---
+
 ## v0.5.0 — 2026-12-22
 
 ### Added
