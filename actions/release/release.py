@@ -5,8 +5,8 @@
     release.py notes vX.Y.Z [--changelog CHANGELOG.md] [--unreleased-empty]
 
 `plan`, on main after a merge: the first version section of the CHANGELOG,
-`## vX.Y.Z — YYYY-MM-DD`, is the version to release (RULES.md, "Versions of a
-shared piece"). When it has no tag yet, prints `tag=vX.Y.Z` and `target=<sha>`,
+`## vX.Y.Z — YYYY-MM-DD`, is the version to release (shared-pieces.md,
+"Versions"). When it has no tag yet, prints `tag=vX.Y.Z` and `target=<sha>`,
 the commit of the first-parent history of HEAD that added that heading (the
 merge commit of the release pull request). Prints nothing when there is no
 version section or when its tag exists: nothing to release.

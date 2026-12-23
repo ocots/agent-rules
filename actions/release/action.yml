@@ -2,7 +2,7 @@ name: Release from the CHANGELOG
 description: >
   Releases the version that CHANGELOG.md describes: tags it and creates the GitHub
   release, with its section of the CHANGELOG as notes. The single source of the release
-  mechanism of the shared pieces (RULES.md, "Versions of a shared piece").
+  mechanism of the shared pieces (shared-pieces.md, "Versions").
 
 # Two ways to call it, from a workflow that has checked out the repository:
 #
