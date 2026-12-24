@@ -10,7 +10,7 @@ What changes for the slides of a course. The rules of [`writing.md`](writing.md)
 
 - **SLD1. Choose; do not go through the whole text.** The compass is what the students must be able to do at the end: a slide that serves none of these objectives is a bonus or goes. A course whose slides follow its text in full says so in its own rules.
 - **SLD2. Tell how one gets to the result.** Often: an example done by hand, the statement, what its proof relies on, the result at work, what fails without a hypothesis, then the generalisation, one step at a time. This is a guide, not a plan to fill in. An example that comes back from one section to the next holds the story together.
-- **SLD3. Everything mathematical on a slide is in the course text**, with the same words and notations. A statement may be simplified (a particular case, stronger hypotheses) if it stays true and says so.
+- **SLD3. Everything mathematical on a slide is in the course text**, with the same words and notations. A statement may be simplified (a particular case, stronger hypotheses) if it stays true and says so. A number is the one of the course text, computed by the tool; otherwise the block has a title and no number.
 - **SLD4. A proof is given, summed up or skipped.** Short and enlightening: given. Long: its idea, or what it relies on. Of no help to understanding: a reference to the course text.
 
 ## The chapter
@@ -29,12 +29,13 @@ What changes for the slides of a course. The rules of [`writing.md`](writing.md)
   > Before: « Une loi de commande »
   >
   > After: « Le multiplicateur devient une fonction du temps »
-- **SLD10. Uncover in steps only what is commented in steps**, or an answer that must wait. The version given to the students has no steps, and shows the answers.
-- **SLD11. A bonus is marked as such**, in the title or above it: the students know it is not required, and the teacher knows what to skip when time is short.
+- **SLD10. Set it for the screen, not for the page.** A formula one stops at is displayed, the steps of a computation are on separate lines, a figure is legible from the back of the room. The highlight colour is kept for a hypothesis not to forget; the other colours come from the theme.
+- **SLD11. Uncover in steps only what is commented in steps**, or an answer that must wait. The version given to the students has no steps, and shows the answers.
+- **SLD12. A bonus is marked as such**, in the title or above it: the students know it is not required, and the teacher knows what to skip when time is short.
 
 ## The students at work
 
-- **SLD12. At most two exercises per chapter are done during the lecture.** Each takes a few minutes and trains something the students must be able to do: a computation rather than a proof. The question is alone on the screen while they work; the answer comes after.
-- **SLD13. Quick questions come in addition**: a choice between a few answers, thirty seconds, a show of hands, three or four per chapter at most.
+- **SLD13. At most two exercises per chapter are done during the lecture.** Each takes a few minutes and trains something the students must be able to do: a computation rather than a proof. The question is alone on the screen while they work; the answer comes after.
+- **SLD14. Quick questions come in addition**: a choice between a few answers, thirty seconds, a show of hands, three or four per chapter at most.
 
 No program checks these rules: a human or an agent reads the slides.
