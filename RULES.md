@@ -46,6 +46,10 @@ Rules for anyone, human or agent, working in a repository of the author (courses
 
 A course or a research work is a versioned project, open and reproducible, and its readers are invited to contribute. What this asks (what is said of the checks, formal proofs, reproduction, issues) is in [`open-documents.md`](open-documents.md): read it before changing what a document says about its reliability, its formal proofs or its publication.
 
+## Writing
+
+How the texts of the author are written is in [`writing.md`](writing.md), and what changes for a course in [`writing-course.md`](writing-course.md): read them before writing or revising the text of a document (not for code, documentation of tools or messages). Where the conventions pinned by a repository differ, they take precedence.
+
 ## Licenses
 
 - **Code, tools and data: [MIT](https://opensource.org/license/mit)**, in a `LICENSE` file at the root, holder Olivier Cots. This covers every shared piece (the repositories with the topic `oc-infra`, these rules included), and the code and data of a course or an article.
