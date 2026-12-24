@@ -10,6 +10,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 - **Writing** (`writing.md`): the rules common to all the texts of the author, whatever their genre (`WRI`): language and notation, the thread, statements and proofs, examples and remarks, figures, and what a program checks.
 - **Writing a course** (`writing-course.md`): what changes for a course (`CRS`).
+- **Writing a book, a working document, an article** (`writing-book.md`, `writing-working-document.md`, `writing-article.md`): what changes for each (`BOK`, `WKD`, `ART`).
 - `RULES.md`: when to read them.
 
 ---

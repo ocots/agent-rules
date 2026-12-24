@@ -1,6 +1,13 @@
 # Writing
 
-How the author's texts are written, whatever they are: a course, a book, an article, a working document. A page per genre says only what changes there: [`writing-course.md`](writing-course.md) for a course.
+How the author's texts are written, whatever they are: a course, a book, an article, a working document. A page per genre says only what changes there; read the one of your text, and only the rules it cites from another:
+
+| Genre | Reader | Page |
+|---|---|---|
+| course | a student, with fixed hours and an exam | [`writing-course.md`](writing-course.md) |
+| book | a doctoral student, a postdoctoral researcher, an engineer, alone | [`writing-book.md`](writing-book.md) |
+| working document | the author first, then a researcher | [`writing-working-document.md`](writing-working-document.md) |
+| article | a researcher who knows the field | [`writing-article.md`](writing-article.md) |
 
 This is a guide. A passage that breaks a rule for a good reason stays as it is, and the reason is written next to it in the source. The aim is a text that carries its reader, not a text that ticks boxes.
 
