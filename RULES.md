@@ -48,7 +48,7 @@ A course or a research work is a versioned project, open and reproducible, and i
 
 ## Writing
 
-How the texts of the author are written is in [`writing.md`](writing.md), which leads to one page per genre (course, book, working document, article): read it and the page of the genre before writing or revising the text of a document (not for code, documentation of tools or messages). Where the conventions pinned by a repository differ, they take precedence.
+How the texts of the author are written is in [`writing.md`](writing.md), which leads to one page per genre (course, book, working document, article) and to one for slides: read it and the page of the genre before writing or revising the text of a document (not for code, documentation of tools or messages). Where the conventions pinned by a repository differ, they take precedence.
 
 ## Licenses
 

@@ -9,6 +9,8 @@ How the author's texts are written, whatever they are: a course, a book, an arti
 | working document | the author first, then a researcher | [`writing-working-document.md`](writing-working-document.md) |
 | article | a researcher who knows the field | [`writing-article.md`](writing-article.md) |
 
+The slides of a course have their own page, [`writing-slides.md`](writing-slides.md), read after the one for a course.
+
 This is a guide. A passage that breaks a rule for a good reason stays as it is, and the reason is written next to it in the source. The aim is a text that carries its reader, not a text that ticks boxes.
 
 Every rule has a stable identifier: cite it rather than copy it. The examples are in French or in English, since the rules hold in both. The last section says which rules a program checks.
