@@ -4,6 +4,16 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- **Writing** (`writing.md`): the rules common to all the texts of the author, whatever their genre (`WRI`): language and notation, the thread, statements and proofs, examples and remarks, figures, and what a program checks.
+- **Writing a course** (`writing-course.md`): what changes for a course (`CRS`).
+- `RULES.md`: when to read them.
+
+---
+
 ## v0.7.0 — 2026-12-23
 
 ### Removed
