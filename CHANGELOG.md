@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+- `open-documents.md`: every page of a site has a button "Suggest or report" (CTB1), and the place in an issue form takes one line per statement (CTB2). For ocourses/demo-course.dev#213.
+
+---
+
 ## v0.8.0 — 2026-12-26
 
 ### Added
