@@ -12,6 +12,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 - **Writing a course** (`writing-course.md`): what changes for a course (`CRS`).
 - **Writing a book, a working document, an article** (`writing-book.md`, `writing-working-document.md`, `writing-article.md`): what changes for each (`BOK`, `WKD`, `ART`).
 - **Writing slides** (`writing-slides.md`): what changes for the slides of a course (`SLD`).
+- **Audit template** (`audit-template.md`): how to audit a repository: the method, the grid and the report.
 - `RULES.md`: when to read them.
 
 ### Changed
