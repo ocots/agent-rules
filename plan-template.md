@@ -18,6 +18,15 @@ Otherwise (a clear bug, a local fix), the plan is a few lines and the work start
 - In the **tracking file** of the work: `.agents/runs/<slug>.md` in a repository that has an `.agents/` folder, or else the description of the pull request. It is the plan, then the journal, then the summary. One work has one tracking file. A review pass of the text of a course is the exception: its file is the one that the conventions of the courses name.
 - When the plan waits for the author, it is also posted as a **comment on the issue**, where the author answers.
 
+## How long it lives
+
+A tracking file in `.agents/runs/` lives as long as its branch: `main` keeps none. Before the merge:
+
+1. What is still useful leaves the file: the decisions and the checks go to the description of the pull request, what remains to be done goes to an issue.
+2. The last commit of the branch deletes the file, and the description of the pull request keeps a permalink to its last version (`…/blob/<commit>/.agents/runs/<slug>.md`).
+
+When the work goes on in another pull request, its state goes to a comment on the issue.
+
 ## Template
 
 ````markdown

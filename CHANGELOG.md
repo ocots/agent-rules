@@ -14,6 +14,10 @@ One section per version, the most recent first. The section "Unreleased" collect
 - **Writing slides** (`writing-slides.md`): what changes for the slides of a course (`SLD`).
 - `RULES.md`: when to read them.
 
+### Changed
+
+- `plan-template.md`: a tracking file in `.agents/runs/` lives as long as its branch; before the merge, what is still useful goes to the pull request or to an issue, and the last commit deletes the file.
+
 ---
 
 ## v0.7.0 — 2026-12-23
