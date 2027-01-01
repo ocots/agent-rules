@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Changed
+
+- `open-documents.md`: the folder of the verification scripts is `code/checks/`, not `code/verifications/` (VRF1). A work that uses the older name renames it; `ocots/doc-engine` says so.
+
+---
+
 ## v0.10.0 — 2027-01-01
 
 ### Added

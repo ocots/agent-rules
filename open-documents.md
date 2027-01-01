@@ -51,11 +51,11 @@ A statement is often checked by a short computation: a counterexample, a gradien
   | What | Where |
   |---|---|
   | a computation that writes the data of a figure | `code/experiments/` |
-  | a counterexample or a numerical check of a statement, or of a figure, that writes no data | `code/verifications/` |
+  | a counterexample or a numerical check of a statement, or of a figure, that writes no data | `code/checks/` |
   | a formal proof | `lean/` |
   | a counterexample that the reader must see | in the text, next to the statement |
 
-  A check that is kept is not left in a temporary directory.
+  A check that is kept is not left in a temporary directory. The folder is `checks`, not `verifications`: a work that has the older name renames it.
 - **VRF2. One script per statement, named after its label.** `def:tir` gives `def-tir.jl`. For a claim of the running text, the label of its section. A file shared by several scripts, or the one that runs them all, carries no label: it is named for what it does and the README of the folder lists it apart.
 - **VRF3. The header says what is checked.** Which statement (and its chapter), then what the computation shows. It reads without opening the audit or the issue that asked for it.
 - **VRF4. The script judges its own result.** It compares with a written tolerance (RPR4) and stops with an error when the claim is false. It takes a few seconds, fixes its seed (RPR3), and needs no package if it can do without.
