@@ -56,11 +56,11 @@ A statement is often checked by a short computation: a counterexample, a gradien
   | a counterexample that the reader must see | in the text, next to the statement |
 
   A check that is kept is not left in a temporary directory. The folder is `checks`, not `verifications`: a work that has the older name renames it.
-- **VRF2. One script per statement, named after its label.** `def:tir` gives `def-tir.jl`. For a claim of the running text, the label of its section. A file shared by several scripts is `common.jl`, as in `code/experiments/`: it carries no label, and it is not run. No runner is kept: the engine runs the scripts (`./build verify`).
+- **VRF2. One script per statement, named after its label.** `def:tir` gives `def-tir.jl`. For a claim of the running text, the label of its section. A file shared by several scripts is `common.jl`, as in `code/experiments/`: it carries no label, and it is not run. No runner is kept: the engine runs the scripts (`./build checks`).
 - **VRF3. The header says what is checked.** Which statement (and its chapter), then what the computation shows. It reads without opening the audit or the issue that asked for it.
 - **VRF4. The script judges its own result.** It compares with a written tolerance (RPR4) and stops with an error when the claim is false. It takes a few seconds, fixes its seed (RPR3), and needs no package if it can do without.
 - **VRF5. A computation that confirms does not prove.** The proof is in the text. A counterexample, on the other hand, is enough to refute. A text never presents a check as a proof (OPN3).
-- **VRF6. The folder has a README.** It says how to run all the scripts (`./build verify`), or those whose name contains a word, and lists each script with its statement and what it shows. Whoever changes a statement runs again the scripts that cover it.
+- **VRF6. The folder has a README.** It says how to run all the scripts (`./build checks`), or those whose name contains a word, and lists each script with its statement and what it shows. Whoever changes a statement runs again the scripts that cover it.
 - **VRF7. Published with the work.** The scripts are public, at the same version (OPN4), and `REPRODUCE.md` lists them (RPR1).
 
   Example, `def-tir.jl`:

@@ -8,7 +8,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ### Changed
 
-- `open-documents.md`: the folder of the verification scripts is `code/checks/`, not `code/verifications/` (VRF1). A work that uses the older name renames it; `ocots/doc-engine` says so. The shared file is `common.jl`, and `./build verify` replaces the runner of a work.
+- `open-documents.md`: the folder of the verification scripts is `code/checks/`, not `code/verifications/` (VRF1). A work that uses the older name renames it; `ocots/doc-engine` says so. The shared file is `common.jl`, and `./build checks` replaces the runner of a work.
 
 ---
 
