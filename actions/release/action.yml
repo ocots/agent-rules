@@ -6,7 +6,8 @@ description: >
 
 # From a workflow run on a push to main, that has checked out the repository with
 # `fetch-depth: 0`: when the first version section of the CHANGELOG has no tag yet, the
-# commit of main that added it, looked for in the history, is tagged and released.
+# commit of main that added it, looked for in the history, is tagged and released. When
+# that commit already has the tag but the release is missing, the release is created.
 #
 #     - uses: actions/checkout@v7
 #       with: { fetch-depth: 0 }
@@ -31,7 +32,7 @@ inputs:
     required: false
     default: "false"
   token:
-    description: Token for `gh release create`.
+    description: Token for `gh release view` and `gh release create`.
     required: false
     default: ${{ github.token }}
 
@@ -53,6 +54,7 @@ runs:
       id: plan
       shell: bash
       env:
+        GH_TOKEN: ${{ inputs.token }}
         CHANGELOG: ${{ inputs.changelog }}
         RELEASE: ${{ github.action_path }}/release.py
       run: |

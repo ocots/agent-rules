@@ -4,6 +4,18 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Fixed
+
+- `actions/release`: a version whose tag exists without its GitHub release gets its release, on that tag; the action said "nothing to release". A tag on another commit than the one that adds the section is refused, and so is a failure of `gh`. For ocourses/conventions#116.
+
+### Changed
+
+- `shared-pieces.md`: a repository moves its pointer once the release workflow has finished.
+
+---
+
 ## v0.11.0 — 2027-01-01
 
 ### Changed
