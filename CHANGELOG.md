@@ -4,6 +4,14 @@ One section per version, the most recent first. The section "Unreleased" collect
 
 ---
 
+## Unreleased
+
+### Added
+
+- `open-documents.md`: verification scripts (`VRF`). Where a counterexample or a numerical check is kept (`code/verifications/`), how it is named, written and run, and that it is published with the work. For #31.
+
+---
+
 ## v0.9.0 — 2026-12-27
 
 ### Changed

@@ -42,6 +42,40 @@ Every rule has a stable identifier (`OPN2`, `RPR1`): cite it rather than copy it
   For "every increasing sequence that is bounded above converges", a constant sequence is a borderline model: without it, "strictly increasing" written by mistake in the formal statement would go unnoticed. A hypothesis for which no counter-model is known is perhaps useless, or only convenient for the proof: say it.
 - **FRM4. The formal version of an example says all that its text says.** If the text says that a sequence is bounded by 2 and not increasing, the formal statement has both.
 
+## Verification scripts (`VRF`)
+
+A statement is often checked by a short computation: a counterexample, a gradient against finite differences, a value computed again. What makes a check worth keeping is that anyone can run it again.
+
+- **VRF1. Each kind of computation has its place.**
+
+  | What | Where |
+  |---|---|
+  | a computation that writes the data of a figure | `code/experiments/` |
+  | a counterexample or a numerical check of a statement, or of a figure, that writes no data | `code/verifications/` |
+  | a formal proof | `lean/` |
+  | a counterexample that the reader must see | in the text, next to the statement |
+
+  A check that is kept is not left in a temporary directory.
+- **VRF2. One script per statement, named after its label.** `def:tir` gives `def-tir.jl`. For a claim of the running text, the label of its section. A file shared by several scripts, or the one that runs them all, carries no label: it is named for what it does and the README of the folder lists it apart.
+- **VRF3. The header says what is checked.** Which statement (and its chapter), then what the computation shows. It reads without opening the audit or the issue that asked for it.
+- **VRF4. The script judges its own result.** It compares with a written tolerance (RPR4) and stops with an error when the claim is false. It takes a few seconds, fixes its seed (RPR3), and needs no package if it can do without.
+- **VRF5. A computation that confirms does not prove.** The proof is in the text. A counterexample, on the other hand, is enough to refute. A text never presents a check as a proof (OPN3).
+- **VRF6. The folder has a README.** It says how to run all the scripts, or those whose name contains a word, and lists each script with its statement and what it shows. Whoever changes a statement runs again the scripts that cover it.
+- **VRF7. Published with the work.** The scripts are public, at the same version (OPN4), and `REPRODUCE.md` lists them (RPR1).
+
+  Example, `def-tir.jl`:
+
+  ```julia
+  # Statement: def:tir (chapter 6).
+  # Counterexample: if f⁰ is only C¹, the Hamiltonian system can have several solutions, ...
+  include("common.jl")
+
+  @testset "two solutions from (0, 0)" begin
+      @test rk4(field, [0.0, 0.0], 0, 1)[1] == 0
+      @test rk4(field, [1e-14, 0.0], 0, 1; N=20000)[1] ≈ 1 atol = 0.05
+  end
+  ```
+
 ## Reproduction (`RPR`)
 
 - **RPR1. A page "Reproduce".** The public repository has a file `REPRODUCE.md`, linked from its README and from the site. For a reader who does not know the project, it says:
