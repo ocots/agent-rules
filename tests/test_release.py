@@ -11,6 +11,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 SCRIPT = Path(__file__).resolve().parents[1] / "actions/release/release.py"
 spec = importlib.util.spec_from_file_location("release", SCRIPT)
@@ -40,6 +41,32 @@ One section per version.
 
 - first
 """
+
+
+# A fake `gh release view <tag>`: the releases are the files of $GH_RELEASES.
+FAKE_GH = """#!/bin/sh
+[ "$1 $2" = "release view" ] || { echo "unexpected: gh $*" >&2; exit 2; }
+[ -z "$GH_FAILS" ] || { echo "$GH_FAILS" >&2; exit 1; }
+[ -e "$GH_RELEASES/$3" ] || { echo "release not found" >&2; exit 1; }
+echo '{}'
+"""
+
+
+def fake_gh(case, *releases, fails=""):
+    """Put a fake `gh` that knows `releases` first on the PATH, for the time of a test."""
+    folder = Path(tempfile.mkdtemp(prefix="release-gh-"))
+    case.addCleanup(shutil.rmtree, folder, True)
+    (folder / "bin").mkdir()
+    (folder / "releases").mkdir()
+    for tag in releases:
+        (folder / "releases" / tag).touch()
+    (folder / "bin/gh").write_text(FAKE_GH, encoding="utf-8")
+    (folder / "bin/gh").chmod(0o755)
+    env = mock.patch.dict(os.environ, {
+        "PATH": f"{folder / 'bin'}{os.pathsep}{os.environ['PATH']}",
+        "GH_RELEASES": str(folder / "releases"), "GH_FAILS": fails})
+    env.start()
+    case.addCleanup(env.stop)
 
 
 class Notes(unittest.TestCase):
@@ -91,6 +118,7 @@ class Plan(unittest.TestCase):
         self.addCleanup(os.chdir, self.cwd)
         self.git("init", "-q", "-b", "main")
         os.chdir(self.repo)
+        fake_gh(self)
 
     def git(self, *args):
         r = subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", *args],
@@ -128,10 +156,44 @@ class Plan(unittest.TestCase):
                     "## v0.1.0 — 2026-10-30\n\n- one\n", "later change")
         self.assertEqual(release.plan(Path("CHANGELOG.md").read_text()), ("v0.1.0", merge))
 
-    def test_nothing_when_the_tag_exists(self):
+    def test_nothing_when_the_tag_and_the_release_exist(self):
         self.commit("## v0.1.0 — 2026-10-30\n\n- one\n")
         self.git("tag", "v0.1.0")
+        fake_gh(self, "v0.1.0")
         self.assertIsNone(release.plan(Path("CHANGELOG.md").read_text()))
+
+    def test_a_tag_without_its_release_is_planned(self):
+        # Regression: a tag pushed before the workflow ran left the version without a release.
+        for kind, options in [("lightweight", []), ("annotated", ["-a", "-m", "x"])]:
+            with self.subTest(kind=kind):
+                text = f"## v0.1.0 — 2026-10-30\n\n- {kind}\n"
+                sha = self.commit(text) if kind == "lightweight" else self.git("rev-parse", "HEAD")
+                self.git("tag", "-f", *options, "v0.1.0")
+                self.assertEqual(release.plan(text), ("v0.1.0", sha))
+
+    def test_a_tag_without_its_release_on_another_commit_is_refused(self):
+        self.commit("# Changelog\n")
+        self.git("tag", "v0.1.0")
+        text = "## v0.1.0 — 2026-10-30\n\n- one\n"
+        self.commit(text)
+        with self.assertRaisesRegex(release.Refused, "v0.1.0 is on .*, not on"):
+            release.plan(text)
+
+    def test_a_released_tag_on_another_commit_is_left_alone(self):
+        self.commit("# Changelog\n")
+        self.git("tag", "v0.1.0")
+        text = "## v0.1.0 — 2026-10-30\n\n- one\n"
+        self.commit(text)
+        fake_gh(self, "v0.1.0")
+        self.assertIsNone(release.plan(text))
+
+    def test_a_failure_of_gh_is_not_a_missing_release(self):
+        text = "## v0.1.0 — 2026-10-30\n\n- one\n"
+        self.commit(text)
+        self.git("tag", "v0.1.0")
+        fake_gh(self, fails="HTTP 401: Bad credentials")
+        with self.assertRaisesRegex(release.Refused, "HTTP 401"):
+            release.plan(text)
 
     def test_the_most_recent_version_is_planned(self):
         self.commit("## v0.1.0 — 2026-10-30\n\n- one\n")

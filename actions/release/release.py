@@ -6,16 +6,18 @@
 
 `plan`, on main after a merge: the first version section of the CHANGELOG,
 `## vX.Y.Z — YYYY-MM-DD`, is the version to release (shared-pieces.md,
-"Versions"). When it has no tag yet, prints `tag=vX.Y.Z` and `target=<sha>`,
-the commit of the first-parent history of HEAD that added that heading (the
-merge commit of the release pull request). Prints nothing when there is no
-version section or when its tag exists: nothing to release.
+"Versions"). When it has no tag or no GitHub release yet, prints `tag=vX.Y.Z`
+and `target=<sha>`, the commit of the first-parent history of HEAD that added
+that heading (the merge commit of the release pull request). Prints nothing when
+there is no version section or when the version is released: nothing to release.
+Asks `gh` for the release only when the tag exists.
 
 `notes`: the body of the section of a version, up to the next `## ` heading or
 a `---` line, without blank lines around.
 
 Exit 1 with a message on stderr: a malformed version heading, no commit adding
-it, no section or an empty one for the version.
+it, a tag without a release on another commit, a failure of `gh`, no section or
+an empty one for the version.
 """
 
 import argparse
@@ -70,6 +72,20 @@ def git(*args):
     return subprocess.run(["git", *args], capture_output=True, text=True)
 
 
+def released(tag):
+    """Whether the GitHub release of `tag` exists; a failure to know is not a no."""
+    try:
+        view = subprocess.run(["gh", "release", "view", tag, "--json", "tagName"],
+                              capture_output=True, text=True)
+    except FileNotFoundError:
+        raise Refused(f"gh is needed to look for the release {tag}") from None
+    if view.returncode == 0:
+        return True
+    if "release not found" in view.stderr:
+        return False
+    raise Refused(f"cannot look for the release {tag}: {view.stderr.strip()}")
+
+
 def plan(text, changelog="CHANGELOG.md"):
     """(tag, target) to release, or None when there is nothing to release."""
     heading = next((l for l in text.splitlines() if VERSION.match(l)), None)
@@ -79,7 +95,8 @@ def plan(text, changelog="CHANGELOG.md"):
     if not m:
         raise Refused(f"malformed heading: '{heading}' (expected '## vX.Y.Z — YYYY-MM-DD')")
     tag = m.group(1)
-    if git("rev-parse", "-q", "--verify", f"refs/tags/{tag}").returncode == 0:
+    tagged = git("rev-parse", "-q", "--verify", f"refs/tags/{tag}^{{commit}}").stdout.strip()
+    if tagged and released(tag):
         return None
     pattern = "^## " + re.escape(tag).replace(r"\-", "-") + " "
     log = git("log", "--first-parent", "--diff-merges=first-parent", "--no-patch", "-1",
@@ -88,6 +105,9 @@ def plan(text, changelog="CHANGELOG.md"):
     if log.returncode != 0 or not target:
         raise Refused(f"no commit of the first-parent history adds '## {tag}' to {changelog}"
                       " (a shallow clone? check out with fetch-depth: 0)")
+    if tagged and tagged != target:
+        raise Refused(f"the tag {tag} is on {tagged}, not on {target} that adds its section,"
+                      " and has no release: move the tag or create the release by hand")
     return tag, target
 
 
