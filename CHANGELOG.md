@@ -9,6 +9,7 @@ One section per version, the most recent first. The section "Unreleased" collect
 ### Added
 
 - `open-documents.md`: verification scripts (`VRF`). Where a counterexample or a numerical check is kept (`code/verifications/`), how it is named, written and run, and that it is published with the work. For #31.
+- `open-documents.md`: numerical results (`NUM`). What a text says about a number: where it comes from, its digits, the step or tolerance of an approximation, a fair comparison of methods, a conclusion that says no more than the computation. For #30.
 
 ---
 
