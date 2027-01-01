@@ -76,6 +76,18 @@ A statement is often checked by a short computation: a counterexample, a gradien
   end
   ```
 
+## Numerical results (`NUM`)
+
+What a text says about a number it prints. Reproducing the computation (RPR) lets a reader redo it; these rules let them judge what the number means.
+
+- **NUM1. A value says where it comes from.** A formula, a script (its name, and the parameters it was run with) or a source: a reader can tell which. A value that nobody can trace back does not appear.
+- **NUM2. A value is printed with the digits that are right.** The number of digits follows the accuracy, not the number of digits the machine gives. A rounded value is not used in the next computation as if it were exact: the computation takes the value, and the text says when it uses a printed one.
+- **NUM3. An approximation says its step or its tolerance, and its stopping criterion.** The result does not change at the printed precision when the step or the tolerance is refined; a script checks it (VRF).
+- **NUM4. A comparison of methods is a fair one.** The same problem, the same discretization, the same start and the same stopping criterion for all; the text says what is measured (iterations, integrations, time).
+
+  > « All the methods solve the same discretized problem, by the explicit Euler scheme with N = 100 steps: only the unknown and the algorithm change. Start: u = 0. Stop: the L² norm of the gradient under 1e-6. An "integration" is one solve of an equation of the size of the state. »
+- **NUM5. A conclusion says no more than the computation.** A result obtained for these parameters is not a statement for all of them; a value computed once does not show that a method always works (VRF5).
+
 ## Reproduction (`RPR`)
 
 - **RPR1. A page "Reproduce".** The public repository has a file `REPRODUCE.md`, linked from its README and from the site. For a reader who does not know the project, it says:
